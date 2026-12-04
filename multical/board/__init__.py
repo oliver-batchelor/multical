@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from os import path
 from .charuco import CharucoBoard
 from .aprilgrid import AprilGrid
+from .checkerboard import CheckerboardBoard
 from .calico_config import load_calico
 
 
@@ -46,6 +47,7 @@ class CheckerboardConfig:
   _type_: str = "checkerboard"
   size : Tuple[int, int] = MISSING
   square_length : float = MISSING
+  subpix_region : int = 5
 
 
 
@@ -69,6 +71,9 @@ def load_config(yaml_file):
     elif config._type_ == "aprilgrid":
       schema = OmegaConf.structured(AprilConfig)
       return AprilGrid(**merge_schema(config, schema))
+    elif config._type_ == "checkerboard":
+      schema = OmegaConf.structured(CheckerboardConfig)
+      return CheckerboardBoard(**merge_schema(config, schema))
     else:
       assert False, f"unknown board type: {config._type_}, options are (charuco | aprilgrid | checkerboard)"
 

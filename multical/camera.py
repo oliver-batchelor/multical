@@ -90,11 +90,7 @@ class Camera(Parameters):
         err = float("{:.2f}".format(err))
         threshold = np.quantile(error_perView, 0.95)
         inliers = [(i) for i, err in enumerate(error_perView) if err < threshold]
-        points.object_points = np.array([points.object_points[i] for i in inliers], dtype=object)
-        points.corners = np.array([points.corners[i] for i in inliers], dtype=object)
-        points.ids = np.array([points.ids[i] for i in inliers], dtype=object)
-        points.board_offset = np.array([points.board_offset[i] for i in inliers], dtype=object)
-        points.image_ids = np.array([points.image_ids[i] for i in inliers], dtype=object)
+        points = points._map(index_list, inliers)
       else:
         intrinsic_error_limit += 0.1
 
@@ -200,7 +196,9 @@ def board_frames(board, detections):
 
 
 def index_list(xs, indexes):
-  return np.array(xs, dtype=object)[indexes].tolist()
+  # Not np.array(xs, dtype=object), which makes a multi-dimensional array when
+  # all detections have the same number of points
+  return [xs[i] for i in indexes]
 
 
 def coverage(corners, bins):

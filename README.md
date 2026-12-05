@@ -78,6 +78,8 @@ The outputs from `multical calibrate` are written to the `--output_path` which b
 
 Calibration targets supported are currently, charuco boards and aprilgrid boards (as used by Kalibr). Targets are configured by a configuration file with `--board` and examples can be found in the source tree: [example_boards](https://github.com/saulzar/multical/tree/master/example_boards). 
 
+Plain checkerboards (`_type_: 'checkerboard'`, see [checkerboard_8x5.yaml](https://github.com/saulzar/multical/tree/master/example_boards/checkerboard_8x5.yaml)) are also supported. `size` is the number of squares, and one dimension must be even and the other odd (e.g. 8x5), so that the board's orientation is unambiguous. A checkerboard has no markers, so only views showing the whole board are used.
+
 It is a good idea to check your expectation against the configuration specified using an image before calibration `multical boards --boards my_board.yaml --detect my_image.jpeg`, 
 
 ### Visualization of output

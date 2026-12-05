@@ -4,6 +4,10 @@ Notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Plain checkerboard calibration target (`_type_: 'checkerboard'`)
+
 ## [0.2.0] -  24th May 2021
 
 ### Added 
